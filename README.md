@@ -1,35 +1,33 @@
-# Zoho-CRM-Webhook-Integration
-# Zoho CRM Webhook Integration & Data Synchronization
+# Real-Time CRM Data Pipeline & Webhook Integration
 
 ## 📌 Overview
-This project implements a **real-time webhook-based data pipeline** to integrate a Customer Engagement (CE) platform with **Zoho CRM**. The system enables automated lead ingestion, deduplication, and synchronization to ensure accurate and efficient CRM data management.
+This project demonstrates a **real-time webhook-based data pipeline** designed to integrate a customer engagement platform with a CRM system. The solution enables automated data ingestion, deduplication, and synchronization to ensure accurate and efficient lead management.
 
 ---
 
 ## 🚀 Key Features
 
 - Real-time data ingestion using webhook-based architecture  
-- Deduplication of leads using Zoho COQL queries  
-- Upsert (Insert + Update) logic for efficient record management  
-- Automated lead routing using Zoho Assignment Rules (lar_id)  
-- Handling of multiple payload formats (datetime / timestamp)  
-- Redis-based buffering and batch processing  
-- Retry mechanisms and error handling for reliability  
-- Logging and monitoring for observability  
+- Deduplication logic to prevent duplicate record creation  
+- Upsert (Insert + Update) operations for efficient data handling  
+- Automated lead routing using assignment rules  
+- Handling of multiple timestamp formats (datetime / timestamp)  
+- Batch processing with retry mechanisms  
+- Logging and monitoring for system reliability  
 
 ---
 
 ## 🏗️ Architecture
 
-1. Event triggered from CE platform (e.g., `web_pre_login`)
-2. Webhook middleware receives payload
-3. Data validation and transformation applied
-4. Deduplication check using Zoho COQL API
+1. Event triggered from a customer engagement system  
+2. Webhook service receives event payload  
+3. Data validation and transformation applied  
+4. Deduplication check performed using query-based lookup  
 5. Records processed using:
-   - Insert (new leads)
-   - Upsert (existing leads)
-6. Data pushed to Zoho CRM
-7. Logs and failures tracked for monitoring
+   - Insert (for new records)
+   - Update/Upsert (for existing records)
+6. Data pushed to CRM system via API  
+7. Logging and error handling for monitoring and debugging  
 
 ---
 
@@ -37,66 +35,53 @@ This project implements a **real-time webhook-based data pipeline** to integrate
 
 - **Language:** Go / Python  
 - **Data Processing:** JSON parsing, transformation logic  
-- **Database / Queue:** Redis (buffering & queue handling)  
-- **APIs:** Zoho CRM API (Insert, Upsert, COQL)  
-- **Cloud / Infra:** Azure (optional, if applicable)  
-- **Integration:** REST APIs, Webhooks  
+- **Queue / Buffer:** Redis (for scalable ingestion)  
+- **APIs:** REST APIs (CRM integration)  
+- **Architecture:** Event-driven data pipeline  
 
 ---
 
 ## 🔄 Workflow
 
-- Extract event data from CE panel  
-- Map payload fields to Zoho CRM schema  
-- Validate required fields (Phone, Email, Last Name)  
-- Check existing records via COQL query  
+- Capture event data from source system  
+- Map payload fields to CRM schema  
+- Validate required fields (e.g., contact details)  
+- Perform deduplication check  
 - Apply business logic:
-  - Existing lead → update + set Lead Status  
-  - New lead → insert record  
-- Push data using Zoho API  
+  - Existing record → update fields  
+  - New record → insert record  
+- Push data to CRM via API  
 - Handle failures using retry logic  
 
 ---
 
 ## 📊 Impact
 
-- Eliminated duplicate lead creation using deduplication logic  
+- Reduced duplicate record creation through deduplication logic  
 - Improved data accuracy and consistency across systems  
-- Enabled real-time lead synchronization  
+- Enabled real-time data synchronization  
 - Reduced manual intervention in CRM workflows  
-- Scaled to handle high-volume event data with batch processing  
+- Designed for scalability using batch processing and buffering  
 
 ---
 
-## ⚠️ Challenges Solved
+## ⚠️ Challenges Addressed
 
 - Handling inconsistent timestamp formats  
-- Managing duplicate records across systems  
-- Ensuring reliable API communication with retries  
-- Scaling ingestion using Redis buffering  
+- Preventing duplicate records across systems  
+- Ensuring reliable API communication with retry mechanisms  
+- Scaling ingestion using queue-based processing  
 
 ---
 
-## 📎 Sample Use Case
+## 📌 Future Enhancements
 
-When a user performs a **web_pre_login** event:
-- Email & Phone are captured  
-- Data is sent to webhook  
-- System checks if lead exists  
-- Updates or inserts lead in Zoho CRM  
-- Assigns lead to appropriate team  
-
----
-
-## 📌 Future Improvements
-
-- Add Kafka for streaming ingestion  
-- Implement Airflow for orchestration  
-- Add monitoring dashboards (Prometheus / Grafana)  
-- Improve retry strategies with exponential backoff  
+- Introduce streaming systems (e.g., Kafka) for real-time scalability  
+- Add orchestration tools (e.g., Airflow)  
+- Implement monitoring dashboards for observability  
 
 ---
 
 ## 👤 Author
 
-Tanvi Nevagi  
+Tanvi Nevagi
